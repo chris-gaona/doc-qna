@@ -1,0 +1,31 @@
+{
+  "name": "doc-qna",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chris-gaona/doc-qna.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chris-gaona/doc-qna/issues"
+  },
+  "homepage": "https://github.com/chris-gaona/doc-qna#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
