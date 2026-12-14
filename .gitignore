@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Secrets and local environment (keep a committed .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+
+# Local agent tooling
+.claude-tmp/
+.claude/settings.local.json
+.claude/.cc-writes/
+
+# Supabase CLI local state (migrations and config stay committed)
+supabase/.branches/
+supabase/.temp/
+
+# OS and editor files
+.DS_Store
