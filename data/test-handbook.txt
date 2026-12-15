@@ -1,0 +1,45 @@
+NORTHWIND OUTDOORS - CUSTOMER SUPPORT HANDBOOK (Version 4.2)
+
+Section 1: Purpose
+
+This handbook describes how Northwind Outdoors handles returns, refunds, warranty claims, and customer escalations for retail customers. It does not cover wholesale accounts, which follow the separate Partner Agreement.
+
+Section 2: Standard Returns
+
+Customers may send back most items within 30 days of delivery. The 30 day clock starts on the delivery date shown in the shipment tracking record, not the order date.
+
+Items must be unused, in their original packaging, and include all accessories. Items returned without the original packaging are accepted, but the refund is reduced by 10 percent to cover repackaging.
+
+Refunds are issued to the original payment method within 5 business days after the returned item passes inspection at the warehouse.
+
+Section 3: Restocking Fees
+
+Opened items over $200 carry a restocking fee of 15 percent of the item price. Opened items at or below $200 have no restocking fee. Electronics are never eligible for a restocking fee if they arrived defective.
+
+Section 4: Special Return Process for SKU NW-4471
+
+The Glacier Shell Jacket, SKU NW-4471, has a seam issue in a small batch produced between March and May. Customers who bought this SKU must not use the standard return form. Instead, they must contact the Quality Desk, which issues a prepaid return label and waives the 30 day window for this SKU only.
+
+Section 5: Error Code E-204
+
+Error code E-204 appears in the returns portal when a tracking number cannot be matched to an order. The support agent should ask the customer for the order number printed on the packing slip, then re-link the shipment manually in the admin console. Do not issue a refund until the shipment is matched.
+
+Section 6: Warranty Claims
+
+Northwind products carry a two year limited warranty against manufacturing defects. Warranty does not cover normal wear, lost parts, or damage from misuse. Warranty claims require proof of purchase and photos of the defect.
+
+Section 7: Escalations
+
+Agents escalate to a supervisor when a customer requests a refund above $500, reports an injury related to a product, or asks for a decision that the policy does not cover. Escalations go to the Returns Team Lead. The current Returns Team Lead is Priya Raman, who can be reached at returns-lead@northwind.example.
+
+Section 8: Shipping Destinations
+
+Northwind currently ships to addresses in the United States and Canada. Orders to other countries are not supported. Customers asking about international delivery should be told that the service is not yet available.
+
+Section 9: Holidays
+
+During the year-end holiday period, the 30 day return window is extended to 45 days for orders delivered between November 20 and December 31. The extension applies automatically and does not need approval.
+
+Section 10: Contact Hours
+
+Phone support is available Monday to Friday, 8:00 to 18:00 Eastern Time. Email requests are answered within one business day.

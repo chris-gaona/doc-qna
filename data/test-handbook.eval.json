@@ -1,0 +1,70 @@
+{
+  "document": "data/test-handbook.txt",
+  "description": "Retrieval and answer checks for the Northwind Outdoors test handbook. A retrieval hit means a top-k chunk contains must_contain (case-insensitive). Categories: paraphrase (vectors should win), exact_term (keywords should win), confusable (similar sections compete), unanswerable (answer must say the policy does not cover it).",
+  "cases": [
+    {
+      "id": "return-window-paraphrase",
+      "category": "paraphrase",
+      "question": "How long do I have to send back a jacket I bought in June?",
+      "expected_section": 2,
+      "must_contain": "within 30 days of delivery",
+      "expected_answer": "30 days from delivery, if the item is unused and in its original packaging."
+    },
+    {
+      "id": "restocking-fee-confusable",
+      "category": "confusable",
+      "question": "What is the fee for returning an opened $350 item?",
+      "expected_section": 3,
+      "must_contain": "restocking fee of 15 percent",
+      "expected_answer": "A 15 percent restocking fee applies because the item is opened and over $200."
+    },
+    {
+      "id": "error-code-exact",
+      "category": "exact_term",
+      "question": "My tracking number says it's not linked, what do I do?",
+      "expected_section": 5,
+      "must_contain": "Error code E-204",
+      "expected_answer": "Ask for the order number on the packing slip, re-link the shipment in the admin console, and do not refund until it is matched."
+    },
+    {
+      "id": "sku-exact",
+      "category": "exact_term",
+      "question": "I bought the Glacier Shell Jacket, NW-4471. Can I return it late?",
+      "expected_section": 4,
+      "must_contain": "SKU NW-4471",
+      "expected_answer": "Yes. Contact the Quality Desk for a prepaid label, which waives the 30 day window for this SKU only."
+    },
+    {
+      "id": "person-exact",
+      "category": "exact_term",
+      "question": "Who leads the returns team?",
+      "expected_section": 7,
+      "must_contain": "Priya Raman",
+      "expected_answer": "Priya Raman is the Returns Team Lead."
+    },
+    {
+      "id": "unsupported-country",
+      "category": "unanswerable",
+      "question": "Do you ship to Germany?",
+      "expected_section": 8,
+      "must_contain": "Orders to other countries are not supported",
+      "expected_answer": "No. Northwind ships only to the United States and Canada."
+    },
+    {
+      "id": "holiday-window-confusable",
+      "category": "confusable",
+      "question": "Is the return window longer around Christmas?",
+      "expected_section": 9,
+      "must_contain": "extended to 45 days",
+      "expected_answer": "Yes. For orders delivered November 20 to December 31, the window is 45 days."
+    },
+    {
+      "id": "no-box-paraphrase",
+      "category": "paraphrase",
+      "question": "What if I return a product without its box?",
+      "expected_section": 2,
+      "must_contain": "Items returned without the original packaging are accepted",
+      "expected_answer": "It is accepted, but the refund is reduced by 10 percent for repackaging."
+    }
+  ]
+}
