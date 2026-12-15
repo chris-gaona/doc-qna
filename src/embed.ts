@@ -1,5 +1,5 @@
 // Calls the Voyage AI embeddings API.
-// Documents and queries use different input_type values; this file handles documents.
+// Documents and queries use different input_type values, which tells the model how to embed each side.
 
 import { requireEnv } from "./config.js";
 
@@ -9,11 +9,13 @@ export const EMBEDDING_MODEL = "voyage-3";
 // Must match the vector(1024) column in the migration.
 export const EMBEDDING_DIMENSIONS = 1024;
 
+export type InputType = "document" | "query";
+
 interface VoyageResponse {
   data: { embedding: number[]; index: number }[];
 }
 
-export async function embedDocuments(texts: string[]): Promise<number[][]> {
+export async function embedTexts(texts: string[], inputType: InputType): Promise<number[][]> {
   const response = await fetch(VOYAGE_URL, {
     method: "POST",
     headers: {
@@ -23,7 +25,7 @@ export async function embedDocuments(texts: string[]): Promise<number[][]> {
     body: JSON.stringify({
       input: texts,
       model: EMBEDDING_MODEL,
-      input_type: "document",
+      input_type: inputType,
     }),
   });
 
@@ -47,4 +49,13 @@ export async function embedDocuments(texts: string[]): Promise<number[][]> {
   }
 
   return embeddings;
+}
+
+export function embedDocuments(texts: string[]): Promise<number[][]> {
+  return embedTexts(texts, "document");
+}
+
+export async function embedQuery(text: string): Promise<number[]> {
+  const [embedding] = await embedTexts([text], "query");
+  return embedding;
 }
