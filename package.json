@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx src/ingest.ts"
   },
   "repository": {
     "type": "git",
@@ -26,6 +27,7 @@
     "@anthropic-ai/sdk": "^1.21.0",
     "@supabase/supabase-js": "^2.120.0",
     "dotenv": "^18.0.10",
+    "unpdf": "^3.1.0",
     "voyageai": "^0.6.1"
   },
   "devDependencies": {
