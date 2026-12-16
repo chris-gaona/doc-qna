@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "ingest": "tsx src/ingest.ts",
-    "explain": "tsx src/explain-query.ts"
+    "explain": "tsx src/explain-query.ts",
+    "ask": "tsx src/ask.ts"
   },
   "repository": {
     "type": "git",
