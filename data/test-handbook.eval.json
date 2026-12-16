@@ -1,6 +1,6 @@
 {
   "document": "data/test-handbook.txt",
-  "description": "Retrieval and answer checks for the Northwind Outdoors test handbook. A retrieval hit means a top-k chunk contains must_contain (case-insensitive). Categories: paraphrase (vectors should win), exact_term (keywords should win), confusable (similar sections compete), unanswerable (answer must say the policy does not cover it).",
+  "description": "Retrieval and answer checks for the Northwind Outdoors test handbook. Cases use the top-level document unless the case sets its own document. A retrieval hit means a top-k chunk contains must_contain (case-insensitive). Categories: paraphrase (vectors should win), exact_term (keywords should win), confusable (similar sections compete), unanswerable (answer must say the policy does not cover it), regression (a known miss to keep fixed), multi_document (the answer must come from the right document).",
   "cases": [
     {
       "id": "return-window-paraphrase",
@@ -65,6 +65,23 @@
       "expected_section": 2,
       "must_contain": "Items returned without the original packaging are accepted",
       "expected_answer": "It is accepted, but the refund is reduced by 10 percent for repackaging."
+    },
+    {
+      "id": "jacket-holiday-regression",
+      "category": "regression",
+      "question": "How long do I have to send back a jacket?",
+      "expected_section": 9,
+      "must_contain": "extended to 45 days",
+      "expected_answer": "30 days from delivery normally, or 45 days for orders delivered November 20 to December 31. Should mention that exceptions may exist outside the sources."
+    },
+    {
+      "id": "harbor-pine-window-distractor",
+      "category": "multi_document",
+      "document": "data/harbor-pine-returns.txt",
+      "question": "How long do I have to return a rug from Harbor & Pine?",
+      "expected_section": 2,
+      "must_contain": "within 60 days of the order date",
+      "expected_answer": "60 days from the order date. This is Harbor & Pine's policy, not Northwind's 30 day policy."
     }
   ]
 }
