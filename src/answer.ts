@@ -47,9 +47,16 @@ export async function answerQuestion(question: string, k = 5): Promise<AnswerRes
   const { data, error } = await supabase.rpc("match_chunks", {
     query_embedding: JSON.stringify(embedding),
     match_count: k,
+    min_similarity: 0.25
   });
   if (error) throw error;
   const rows = (data ?? []) as MatchRow[];
+    if (!rows.length) {
+    return {
+      answer: "The provided documents do not contain this information.",
+      sources: [],
+    };
+  }
 
   // 2. Look up document titles so citations are readable.
   const documentIds = [...new Set(rows.map((row) => row.document_id))];

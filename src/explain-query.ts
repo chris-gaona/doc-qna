@@ -41,6 +41,7 @@ async function main(): Promise<void> {
   const { data, error } = await supabase.rpc("match_chunks", {
     query_embedding: JSON.stringify(vector),
     match_count: k,
+    min_similarity: 0.25
   });
   if (error) throw error;
 
